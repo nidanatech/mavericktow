@@ -37,3 +37,4 @@
   .header nav a { padding: .8rem 0; border-bottom: 1px solid #343434; font-size: 1.05rem; }
   .header .menu-phone { display: block; color: #ff5368; }
 }
+.header nav a[aria-current="page"] { text-decoration: underline; text-decoration-color: #ff435d; text-underline-offset: .35em; }

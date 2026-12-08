@@ -189,3 +189,42 @@ address { font-style: normal; }
   .hero h1 { font-size: clamp(3.75rem, 16vw, 5.5rem); }
   .hero-copy > p:not(.eyebrow) { margin: .85rem 0 1rem; }
 }
+
+/* The original roadside hero uses the truck and desert as separate layers. */
+.hero { overflow: hidden; }
+.hero .hero-image { width: 100%; height: 100%; object-position: center bottom; mask-image: none; }
+.hero .arrival-rig {
+  position: absolute;
+  width: min(52%, 50rem);
+  right: 3%;
+  bottom: 9%;
+  z-index: 0;
+  filter: drop-shadow(0 12px 5px #0009);
+}
+.hero .hero-copy { position: relative; z-index: 1; pointer-events: none; }
+.hero-actions a { pointer-events: auto; }
+@media (prefers-reduced-motion: no-preference) {
+  .arrival-rig { animation: truck-arrival 1.2s ease-out both; }
+  @keyframes truck-arrival { from { transform: translateX(24%); opacity: 0; } }
+}
+.inner-page main { min-height: 58vh; }
+.inner-page main h1 {
+  color: var(--red);
+  font-size: clamp(2.9rem, 7vw, 5.5rem);
+  text-transform: none;
+  text-align: center;
+  margin: 0 auto clamp(1.8rem, 4vw, 3.5rem);
+}
+.category .section-intro { text-align: center; margin-inline: auto; }
+.service-directory, .service-gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 1rem; }
+.directory-card { display: block; color: white; text-decoration: none; }
+.directory-card img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
+.directory-card div { padding: 1.35rem; }
+.directory-card h2, .category .photo-card h2 { font-size: 2rem; }
+.directory-card:hover h2 { text-decoration: underline; }
+@media (max-width: 42rem) {
+  .hero { padding-top: 0; padding-bottom: clamp(11rem, 48vw, 19rem); }
+  .hero .hero-copy { padding-block: 2rem .75rem; }
+  .hero::after { background: linear-gradient(180deg, #0b0909eb 2%, #13100ece 43%, transparent 78%); }
+  .hero .arrival-rig { width: 84%; right: 6%; bottom: 5%; }
+}
