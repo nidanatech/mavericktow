@@ -508,3 +508,21 @@ header{padding:16px 5%}
   .area-chips button{min-height:38px;padding:8px 13px}
   .floating-call{right:14px;bottom:14px}
 }
+
+.takeoff-feature {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr));
+  align-items: center;
+  gap: clamp(1rem, 4vw, 3rem);
+  width: min(72rem, calc(100% - 2rem));
+  margin-inline: auto;
+  padding-block: clamp(2rem, 5vw, 4rem);
+}
+
+.takeoff-feature video {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: .85rem;
+  background: #101010;
+}
