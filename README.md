@@ -2,6 +2,12 @@
 
 [Open the interactive site preview](https://raw.githack.com/nidanatech/mavericktow/client-review/index.html)
 
+## Brushed-steel partnership cards
+
+[Scroll through the partnership benefits](https://raw.githack.com/nidanatech/mavericktow/client-review/property-partners.html#partners)
+
+![Brushed-steel finish on the partnership benefits](review/brushed-steel.jpg)
+
 ## Private Service driver guides
 
 [Read the emergency towing, roadside assistance and recovery guides](https://raw.githack.com/nidanatech/mavericktow/client-review/private-service.html#emergency-towing)
