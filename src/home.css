@@ -228,3 +228,32 @@ address { font-style: normal; }
   .hero::after { background: linear-gradient(180deg, #0b0909eb 2%, #13100ece 43%, transparent 78%); }
   .hero .arrival-rig { width: 84%; right: 6%; bottom: 5%; }
 }
+
+.service-intro {
+  padding-block: clamp(2.4rem, 6vw, 5.25rem);
+  border-bottom: 2px solid var(--button);
+  background-color: #131313;
+  background-image: linear-gradient(90deg, #101010 6%, #101010e8 40%, #10101038 92%), var(--intro-image);
+  background-position: center, right center;
+  background-size: cover, auto 100%;
+  background-repeat: no-repeat;
+}
+.intro-road { --intro-image: url("/assets/sky/arizona-road.png"); }
+.intro-truck { --intro-image: url("/assets/services/roadside-assistance.jpg"); }
+.intro-metal { --intro-image: url("/assets/brand/metallic-card.jpg"); }
+.service-intro .back-home { color: #eee; font-size: .9rem; text-underline-offset: .25rem; }
+.inner-page .service-intro h1 { max-width: 16ch; margin: 1rem 0 .75rem; color: white; text-align: left; }
+.service-intro p { max-width: 45ch; margin: 0 0 1.2rem; }
+.section-title { font-size: clamp(2rem, 4vw, 3.5rem); }
+.service-guide { padding-block: clamp(2.5rem, 7vw, 5rem); background: #1a1a1a; border-top: 1px solid var(--line); }
+.guide-layout { display: grid; grid-template-columns: minmax(14rem, .8fr) 1.4fr; gap: clamp(1.5rem, 6vw, 5rem); }
+.guide-layout h2 { color: white; font-size: clamp(2.1rem, 4vw, 3.5rem); }
+.guide-layout dl { margin: 0; }
+.guide-layout dl > div { border-top: 1px solid #555; padding: 1rem 0; }
+.guide-layout dt { font-weight: 700; }
+.guide-layout dd { margin: .4rem 0 0; color: var(--muted); }
+.faq-group { margin: 2rem 0 .5rem; }
+@media (max-width: 42rem) {
+  .guide-layout { grid-template-columns: 1fr; }
+  .service-intro { background-image: linear-gradient(90deg,#101010ed,#101010cb 65%,#101010a8),var(--intro-image); }
+}

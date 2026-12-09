@@ -38,3 +38,9 @@
   .header .menu-phone { display: block; color: #ff5368; }
 }
 .header nav a[aria-current="page"] { text-decoration: underline; text-decoration-color: #ff435d; text-underline-offset: .35em; }
+
+footer .page-directory { width: 100%; flex-basis: 100%; margin: 0; padding: .8rem max(1rem, 5vw); border-top: 1px solid #444; color: #eee; font: 400 .9rem/1.6 "DM Sans", sans-serif; }
+footer:has(.page-directory) { flex-wrap: wrap; }
+.page-directory summary { cursor: pointer; width: fit-content; padding: .5rem; font-weight: 700; }
+.page-directory ul { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,12rem),1fr)); list-style: none; padding: 0; gap: .5rem; }
+.page-directory a { display: inline-block; padding: .45rem; color: inherit; }
