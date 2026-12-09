@@ -1,0 +1,26 @@
+/* Elements remain readable before the observer runs and after the animation ends. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  .scroll-arrival {
+    animation: enter-viewport 480ms cubic-bezier(.2,.7,.2,1) var(--reveal-delay, 0ms) backwards;
+  }
+  :is(.thing-item, .hover-row, .guide-points > div, main details).scroll-arrival {
+    --reveal-rise: 8px;
+    animation-duration: 330ms;
+  }
+  .scroll-arrival:focus-within, .scroll-arrival:target { animation: none; }
+  @keyframes enter-viewport {
+    from { opacity: .18; translate: 0 var(--reveal-rise, 20px); }
+    to { opacity: 1; translate: 0 0; }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html:root { scroll-behavior: auto; }
+}
+
+main :is(.photo-card, .benefit, .local-notes, .region-card) {
+  background-color: #171719;
+  background-image: linear-gradient(110deg, #10101385, #101013a8), url('/assets/brand/brushed-steel.webp');
+  background-size: cover;
+  background-position: center;
+}
