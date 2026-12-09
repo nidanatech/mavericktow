@@ -2,6 +2,12 @@
 
 [Open the interactive site preview](https://raw.githack.com/nidanatech/mavericktow/client-review/index.html)
 
+## Private Service driver guides
+
+[Read the emergency towing, roadside assistance and recovery guides](https://raw.githack.com/nidanatech/mavericktow/client-review/private-service.html#emergency-towing)
+
+![Emergency towing guidance on the Private Service page](review/private-guide.jpg)
+
 ## Desktop homepage
 
 ![Desktop homepage with the static Maverick truck](review/desktop.jpg)
