@@ -212,9 +212,9 @@
 .services article:before{content:'';position:absolute;inset:0;z-index:-2;background-size:cover;background-position:center;opacity:.34;filter:saturate(.85) contrast(1.06);transition:transform .5s ease,opacity .35s ease}
 .services article:after{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(18,20,17,.88) 0%,rgba(18,20,17,.74) 48%,rgba(16,18,15,.94) 100%);pointer-events:none}
 .services article:hover:before{transform:scale(1.04);opacity:.48}
-.services article.service-card-towing:before{background-image:url('/assets/services/emergency-towing.jpg');background-position:62% 52%}
+.services article.service-card-towing:before{background-image:url('/assets/brand/metallic-card.jpg');background-position:62% 52%}
 .services article.service-card-roadside:before{background-image:url('/assets/services/roadside-assistance.jpg');background-position:55% 48%}
-.services article.service-card-recovery:before{background-image:url('/assets/services/vehicle-recovery.jpg');background-position:44% 36%}
+.services article.service-card-recovery:before{background-image:url('/assets/brand/metallic-card.jpg');background-position:44% 36%}
 
 /* Photo section: split layout with area checker panel & clean #area section */
 .photo-section{display:flex;align-items:center;min-height:clamp(560px,68vh,740px);height:auto;padding:70px 7%}
@@ -422,13 +422,13 @@ dialog.area-modal::backdrop{background:rgba(10,12,10,.76);backdrop-filter:blur(6
 .az-tip:after{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(16,18,15,.58) 0%,rgba(16,18,15,.82) 52%,rgba(14,16,13,.95) 100%);pointer-events:none}
 .az-tip:hover{transform:translateY(-3px);border-color:rgba(226,149,105,.45)}
 .az-tip:hover:before{transform:scale(1.05);opacity:.54}
-.az-tip-highway:before{background-image:url('/assets/services/emergency-towing.jpg');background-position:65% 55%}
+.az-tip-highway:before{background-image:url('/assets/brand/metallic-card.jpg');background-position:65% 55%}
 .az-tip-police:before{background-image:url('/assets/services/roadside-assistance.jpg');background-position:45% 45%}
 .az-tip-heat:before{background-image:url('/assets/sky/arizona-road.png');background-position:50% 60%}
-.az-tip-moveover:before{background-image:url('/assets/services/emergency-towing.jpg');background-position:30% 50%}
+.az-tip-moveover:before{background-image:url('/assets/brand/metallic-card.jpg');background-position:30% 50%}
 .az-tip-monsoon:before{background-image:url('/assets/sky/arizona-dusk.png');background-position:50% 40%}
 .az-tip-sand:before{background-image:url('/assets/sky/arizona-road.png');background-position:25% 75%}
-.az-tip-ditch:before{background-image:url('/assets/services/vehicle-recovery.jpg');background-position:42% 38%}
+.az-tip-ditch:before{background-image:url('/assets/brand/metallic-card.jpg');background-position:42% 38%}
 
 /* Periodic buzz animation for "MAVERICK" in the .last-call banner */
 .last-call h2 .maverick-buzz{display:inline-block;color:inherit;transform-origin:center;animation:maverick-buzz 4s ease-in-out infinite}
@@ -475,7 +475,7 @@ header{padding:16px 5%}
 
 .services{grid-template-columns:repeat(2,minmax(0,1fr))}
 .services article.service-card-ppi.is-featured{border-color:rgba(213,45,49,.55);background:radial-gradient(circle at 100% 0%,rgba(213,45,49,.16),transparent 58%),linear-gradient(180deg,rgba(255,255,255,.045) 0%,rgba(255,255,255,.015) 100%)}
-.services article.service-card-ppi.is-featured:before{background-image:url('/assets/og-share.jpg');background-position:55% 42%;opacity:.38}
+.services article.service-card-ppi.is-featured:before{background-image:url('/assets/brand/metallic-card.jpg');background-position:55% 42%;opacity:.38}
 .services article.service-card-ppi.is-featured:hover{border-color:var(--red)}
 .ppi-badge{font-size:9.5px;font-weight:700;letter-spacing:1.6px;padding:5px 10px;border-radius:999px;background:var(--red);color:#fff;white-space:nowrap}
 
@@ -525,4 +525,25 @@ header{padding:16px 5%}
   height: auto;
   border-radius: .85rem;
   background: #101010;
+}
+
+.static-rig {
+  position: absolute;
+  right: 3%;
+  bottom: 12%;
+  width: min(54%, 54rem);
+  z-index: 2;
+  pointer-events: none;
+}
+.static-rig img {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 12px 6px rgba(0,0,0,.5));
+}
+@media (max-width: 900px) {
+  .static-rig { width: min(77%, 39rem); bottom: 9%; }
+}
+@media (max-width: 600px) {
+  .static-rig { width: 91%; right: 4%; bottom: 10%; }
 }
