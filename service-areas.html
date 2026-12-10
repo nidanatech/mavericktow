@@ -24,8 +24,9 @@
   <meta name="twitter:image" content="https://mavericktow.com/assets/sky/arizona-road.png">
   <link rel="stylesheet" href="/src/style.css">
   <link rel="stylesheet" href="/src/navigation.css">
+  <link rel="stylesheet" href="/src/editorial.css">
 </head>
-<body>
+<body class="reader-page service-page">
   <a class="skip-link" href="#main">Skip to content</a>
   <div class="dispatch">24/7 Emergency Dispatch <a href="tel:+16028290000">(602) 829-0000</a></div>
   <header class="header">
@@ -62,8 +63,15 @@
       <button id="gps-btn" class="gps-btn" type="button" title="Share or view your GPS coordinates">Use GPS</button>
     </form>
   </section>
+    <nav class="section-index" aria-label="On this page">
+      <div>
+        <a href="#cities">Cities served</a>
+        <a href="#yard">Yard pickup</a>
+        <a href="#coverage-questions">FAQs</a>
+      </div>
+    </nav>
 
-  <section class="section">
+  <section class="section" id="cities">
     <p class="eyebrow">VALLEY COVERAGE</p>
     <h2>Cities &amp; communities<br><span>we serve.</span></h2>
     <p>Click any city below to check coverage details and dispatch info.</p>
@@ -112,7 +120,7 @@
     </div>
   </section>
 
-  <section class="section area" style="padding-top:20px">
+  <section class="section area" id="yard">
     <div>
       <p class="eyebrow">VEHICLE RELEASE &amp; PICKUP</p>
       <h2>Visiting our<br><span>Waddell yard?</span></h2>
@@ -155,7 +163,7 @@
     </div>
   </dialog>
 
-  <section class="section faq-section">
+  <section class="section faq-section" id="coverage-questions">
     <div class="faq">
       <p class="eyebrow">SERVICE AREA FAQ</p>
       <h2>Coverage &amp; pickup questions.</h2>

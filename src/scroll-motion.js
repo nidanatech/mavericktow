@@ -1,7 +1,7 @@
 import './scroll-motion.css';
 
 const revealTargets = [
-  '.services article', '.card', '.thing-item', '.az-tip', '.region-card',
+  '.service-option', '.card', '.thing-item', '.az-tip', '.region-card',
   '.hover-row', '.other-services a', '.guide-points > div', '.local-notes',
   '.guide-layout dl > div', 'main details', '.chapter-intro', '.partners-copy',
   '.section-heading', '.section-title', '.section > h2', '.last-call h2'
