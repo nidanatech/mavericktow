@@ -8,7 +8,7 @@
   --muted: #d0cbcb;
   --red: #ff5368;
   --button: #c40c2e;
-  --heading: "Barlow Condensed", "Arial Narrow", Impact, sans-serif;
+  --heading: "Manrope", Arial, sans-serif;
   font-family: "DM Sans", Arial, sans-serif;
   color: #fff;
   background: var(--background);
@@ -258,26 +258,111 @@ address { font-style: normal; }
   .service-intro { background-image: linear-gradient(90deg,#101010ed,#101010cb 65%,#101010a8),var(--intro-image); }
 }
 
-.guide-jumps { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem 1.5rem; padding-block: .85rem; }
-.guide-jumps strong { margin-right: auto; }
-.guide-jumps a { color: var(--red); padding: .4rem 0; text-underline-offset: .2rem; }
-.driver-chapter { border-top: 1px solid var(--line); padding-block: clamp(2rem, 5vw, 4.5rem); }
-.driver-chapter:nth-of-type(odd) { background: #181818; }
-.chapter-layout { display: grid; grid-template-columns: minmax(0, .75fr) minmax(0, 1.4fr); gap: clamp(2rem, 6vw, 6rem); align-items: start; }
-.chapter-intro h2 { font-size: clamp(2.6rem, 5vw, 4.75rem); }
-.chapter-intro p, .guide-points dd, .local-notes dd { color: var(--muted); }
-.chapter-intro img { width: 100%; height: auto; aspect-ratio: 5 / 3; object-fit: cover; border-radius: .6rem; }
-.chapter-body > h3 { margin-bottom: 1rem; }
-.guide-points, .local-notes dl { margin: 0; }
-.guide-points > div { border-top: 1px solid var(--line); padding: .95rem 0; }
-.guide-points dt, .local-notes dt { font-weight: 700; }
-.guide-points dd, .local-notes dd { margin: .25rem 0 0; max-width: 65ch; }
-.local-notes { margin-top: 1.5rem; padding: 1.4rem; border-left: .25rem solid var(--button); background: #222; }
-.local-notes dl > div { margin-top: .9rem; }
 .photo-card p + p { margin-top: .8rem; }
 .photo-card p { text-align: start; }
-@media (max-width: 48rem) {
-  .chapter-layout { grid-template-columns: 1fr; gap: 1.3rem; }
-  .chapter-intro img { display: none; }
-  .guide-jumps strong { flex-basis: 100%; }
+
+.inner-page main h1, .inner-page h2 {
+  font-weight: 680;
+  letter-spacing: -.047em;
+  line-height: 1.09;
+  text-wrap: balance;
 }
+.inner-page main h1 { font-size: clamp(2.45rem, 5.2vw, 4.5rem); }
+.inner-page h2 { color: #f4f3ef; font-size: clamp(1.65rem, 3.2vw, 2.7rem); }
+.inner-page .photo-card > div { text-align: left; }
+.inner-page .photo-card h2, .inner-page .photo-card h3, .inner-page .benefit h3 {
+  color: #faf9f6;
+  font: 660 clamp(1.2rem, 2vw, 1.6rem)/1.22 var(--heading);
+  letter-spacing: -.032em;
+}
+.inner-page .text-link { text-underline-offset: .23em; }
+.inner-page .service-intro { border-bottom: 1px solid #49484a; }
+.inner-page .service-intro p { line-height: 1.65; color: #dfdedd; }
+.inner-page .card { border: 1px solid #363638; }
+.inner-page .benefit { border-left: 3px solid var(--button); }
+
+/* Driver guide index and chapters */
+.driver-hero { position: relative; overflow: hidden; isolation: isolate; background-size: cover; }
+.driver-hero .wrap { position: relative; z-index: 1; }
+.driver-hero .wrap p { max-width: min(38ch, 48%); }
+.driver-hero .driver-rig {
+  position: absolute;
+  z-index: -1;
+  right: max(4%, calc((100vw - 78rem)/2));
+  bottom: 8%;
+  width: min(48%, 40rem);
+  height: auto;
+  filter: drop-shadow(0 .7rem .25rem #0a0a0a88);
+}
+.guide-toolbar, .driver-chapter { color-scheme: light; color: #202426; background: #f7f7f3; }
+.guide-toolbar { border-bottom: 1px solid #cdd0cb; background: #ebede8; }
+#guide-reader { padding-block: clamp(1.25rem, 3vw, 2.2rem); }
+.reader-controls, .guide-jumps { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
+.reader-controls { justify-content: space-between; margin-bottom: 1.15rem; }
+.driver-page .reader-controls h2 { font-size: 1.4rem; letter-spacing: -.035em; color: #272c2d; }
+.guide-search {
+  display: flex; align-items: center; gap: .6rem; width: min(100%, 19rem);
+  background: #fff; border: 1px solid #bfc5c1; border-radius: .55rem; padding-inline: .85rem;
+}
+.guide-search:focus-within { outline: 2px solid #454f53; outline-offset: 2px; }
+.guide-search input { padding: 0; min-width: 0; border: 0; outline: none; background: transparent; color: #181d20; font-size: 1rem; }
+.guide-search input::placeholder { color: #616969; }
+.guide-search button { border: 0; background: transparent; font-size: 1.35rem; color: #242829; min-width: 2rem; min-height: 44px; }
+.guide-jumps { gap: .45rem; }
+.guide-jumps a, .guide-detail {
+  display: inline-flex; align-items: center; justify-content: center; gap: .8rem;
+  min-height: 44px; padding: .5rem .95rem; border: 1px solid #b8c0bb; border-radius: .45rem;
+  color: #252c2e; background: #fcfcf8; font-weight: 600; font-size: .91rem; text-decoration: none;
+}
+.guide-jumps a:hover, .guide-jumps a[aria-current], .guide-detail:hover { background: #262c30; border-color: #262c30; color: white; text-decoration: none; }
+.guide-toolbar :focus-visible, .driver-chapter :focus-visible { outline-color: #8e1730; }
+.reader-status:not(:empty) { margin-top: 1rem; }
+.guide-results { list-style: none; margin: .5rem 0 0; padding: 0; max-height: 20rem; overflow: auto; background: #fff; border: 1px solid #c9ceca; border-radius: .55rem; }
+.guide-results a { display: flex; align-items: center; justify-content: space-between; padding: .65rem 1rem; color: #1c2528; font-weight: 600; text-decoration: none; }
+.guide-results a:hover, .guide-results a:focus-visible { background: #e2e9e4; outline-offset: -3px; }
+.guide-results li + li { border-top: 1px solid #dde1dc; }
+.guide-results small { display: block; color: #586460; font-weight: 400; }
+.driver-chapter { padding-block: clamp(2.25rem, 6vw, 5.5rem); border-bottom: 1px solid #cdd0cb; }
+.chapter-layout { display: grid; grid-template-columns: minmax(0, .78fr) minmax(0, 1.22fr); gap: clamp(2.2rem, 7vw, 7rem); align-items: start; }
+.chapter-intro { border-top: 3px solid #283032; padding-top: 1.15rem; }
+.driver-page .chapter-intro h2 { color: #1b2226; font-size: clamp(1.95rem, 3.1vw, 2.9rem); }
+.chapter-intro p { max-width: 39ch; margin: .9rem 0 1.1rem; color: #4c5656; line-height: 1.7; }
+.chapter-body > h3 { margin: 0; padding: 1.15rem 0; border-top: 1px solid #949f9b; font: 700 1.22rem/1.4 var(--heading); letter-spacing: -.026em; }
+.guide-points, .local-notes dl { margin: 0; }
+.guide-points > div { border-top: 1px solid #d2d7d2; padding: 1.15rem 0; }
+.guide-points dt, .local-notes dt { font: 700 1.04rem/1.4 var(--heading); letter-spacing: -.018em; }
+.guide-points dd, .local-notes dd { margin: .45rem 0 0; line-height: 1.7; color: #485152; }
+.guide-points > div:target { box-shadow: -.2rem 0 #af1c36; padding-inline-start: .85rem; }
+.local-notes { color: #fff; margin-top: 1.5rem; border-radius: .7rem; padding: clamp(1.25rem, 3vw, 2rem); background: #25292a; }
+.local-notes h3 { font-family: var(--heading); letter-spacing: -.025em; }
+.local-notes dl > div { margin-top: 1rem; }
+.local-notes dd { color: #e4e4e0; }
+@media (min-width: 48.01rem) {
+  .chapter-intro { position: sticky; top: 6rem; }
+}
+@media (max-width: 48rem) {
+  .chapter-layout { grid-template-columns: 1fr; gap: 1.7rem; }
+  .chapter-intro { border: 0; padding-top: 0; }
+  .reader-controls { align-items: flex-start; gap: .8rem; }
+}
+@media (max-width: 36rem) {
+  .driver-hero { padding-bottom: clamp(8.75rem, 40vw, 12.5rem); background-position: center,center bottom; }
+  .driver-hero .wrap p { max-width: 38ch; }
+  .driver-hero .driver-rig { width: min(70%, 19rem); right: 5%; bottom: .65rem; }
+  .guide-search { width: 100%; }
+  .guide-jumps { gap: .35rem; }
+  .guide-jumps a { flex: 1; min-width: 0; text-align: center; font-size: .86rem; line-height: 1.25; padding-inline: .45rem; }
+}
+
+/* Keep the chapter switcher available while a driver reads a long guide. */
+.guide-toolbar:has(.guide-tools-panel), #guide-reader:has(.guide-tools-panel) { display: contents; }
+.guide-tools-panel, .guide-jumps:has(.guide-sections) { background: #ebede8; color: #202426; color-scheme: light; }
+.guide-tools-panel { padding-block: clamp(1.2rem, 2.5vw, 2rem) .75rem; }
+.guide-tools-panel .reader-controls { margin-bottom: 0; }
+.guide-jumps:has(.guide-sections) {
+  display: block; position: sticky; top: 4.6rem; z-index: 5; padding-block: .4rem .7rem;
+  border-bottom: 1px solid #bdc5c1;
+}
+.guide-sections { display: flex; gap: .45rem; }
+.driver-page :is(.driver-chapter, .driver-chapter [id]) { scroll-margin-top: 9.15rem; }
+.driver-page .chapter-intro { top: 9.3rem; }

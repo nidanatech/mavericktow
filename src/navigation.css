@@ -44,3 +44,5 @@ footer:has(.page-directory) { flex-wrap: wrap; }
 .page-directory summary { cursor: pointer; width: fit-content; padding: .5rem; font-weight: 700; }
 .page-directory ul { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,12rem),1fr)); list-style: none; padding: 0; gap: .5rem; }
 .page-directory a { display: inline-block; padding: .45rem; color: inherit; }
+
+.header .header-call { white-space: nowrap; flex-shrink: 0; }
