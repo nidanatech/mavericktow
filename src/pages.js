@@ -147,11 +147,10 @@ if (areaForm && areaModal) {
 }
 
 
-function initPageSandAnimation() {
-  const canvas = document.querySelector('.page-sand-canvas');
-  const section = document.querySelector('.page-hero');
-  if (!canvas || !section) return;
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+function initSandAnimation(canvas) {
+  const section = canvas.closest('section');
+  const home = canvas.classList.contains('hero-sand-canvas');
+  const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
   const ctx = canvas.getContext('2d');
   if (!ctx) return;
@@ -161,7 +160,8 @@ function initPageSandAnimation() {
   let dpr = 1;
   let particles = [];
   let rafId = null;
-  let visible = true;
+  let visible = false;
+  let lastFrame = 0;
 
   const palette = [
     'rgba(255, 224, 166, ',
@@ -174,7 +174,9 @@ function initPageSandAnimation() {
     const isGroundSand = Math.random() < 0.6;
     return {
       x: randomX ? Math.random() * width : -12 - Math.random() * 35,
-      y: Math.random() * height,
+      y: height * (home
+        ? (isGroundSand ? .48 + Math.random() * .52 : .1 + Math.random() * .5)
+        : Math.random()),
       r: isGroundSand ? 0.8 + Math.random() * 1.7 : 1.0 + Math.random() * 2.0,
       vx: (isGroundSand ? 0.9 + Math.random() * 1.7 : 0.4 + Math.random() * 0.9),
       vy: (Math.random() - 0.55) * 0.3,
@@ -199,17 +201,16 @@ function initPageSandAnimation() {
   }
 
   let tick = 0;
-  function frame() {
-    if (!visible) {
-      rafId = null;
-      return;
-    }
-    tick += 0.016;
+  function frame(now) {
+    const elapsed = lastFrame ? Math.min(now - lastFrame, 48) : 16.67;
+    const step = elapsed / 16.67 * (home ? .85 : 1);
+    lastFrame = now;
+    tick += elapsed / 1000;
     ctx.clearRect(0, 0, width, height);
     for (let i = 0; i < particles.length; i++) {
       const p = particles[i];
-      p.x += p.vx;
-      p.y += p.vy + Math.sin(tick * 1.4 + p.phase) * p.waveAmp;
+      p.x += p.vx * step;
+      p.y += (p.vy + Math.sin(tick * 1.4 + p.phase) * p.waveAmp) * step;
       if (p.x > width + 20 || p.y < -10 || p.y > height + 10) {
         particles[i] = createParticle(false);
         continue;
@@ -231,12 +232,24 @@ function initPageSandAnimation() {
     rafId = requestAnimationFrame(frame);
   }
 
+  function updatePlayback() {
+    const playing = visible && !document.hidden && !motion.matches;
+    if (home) section.classList.toggle('desert-in-view', playing);
+    if (playing && rafId === null) rafId = requestAnimationFrame(frame);
+    if (!playing && rafId !== null) {
+      cancelAnimationFrame(rafId);
+      rafId = null;
+      lastFrame = 0;
+    }
+  }
+  motion.addEventListener('change', updatePlayback);
+  document.addEventListener('visibilitychange', updatePlayback);
   resize();
   new ResizeObserver(resize).observe(section);
   new IntersectionObserver(entries => {
     visible = entries[0].isIntersecting;
-    if (visible && !rafId) rafId = requestAnimationFrame(frame);
+    updatePlayback();
   }, { threshold: 0.05 }).observe(section);
 }
 
-initPageSandAnimation();
+document.querySelectorAll('.hero-sand-canvas, .page-sand-canvas').forEach(initSandAnimation);

@@ -51,25 +51,25 @@
 .hero-atmosphere{position:absolute;inset:-4%;z-index:-2;pointer-events:none;transform-origin:75% 60%}
 .sky-image{width:100%;height:100%;object-fit:cover;object-position:center;filter:saturate(.65) brightness(.78)}
 .hero:after{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(90deg,rgba(15,19,18,.87),rgba(15,19,18,.65) 36%,rgba(15,19,18,.08) 75%),linear-gradient(0deg,#141613 0%,rgba(20,22,19,.65) 13%,transparent 55%)}
-.sun-haze{position:absolute;width:28%;aspect-ratio:1;left:66%;top:43%;border-radius:50%;background:radial-gradient(ellipse,#ffd49965,rgba(249,172,78,.12) 35%,transparent 68%);mix-blend-mode:screen;opacity:.16;pointer-events:none}
+
 .hero .eyebrow{color:#e8ded0}
 .hero-bottom,.replay{z-index:5}
-@media(max-width:600px){.brand-mark{width:34px;height:34px}.brand-mark img{width:57px;height:57px;transform:translate(-11px,-10px)}header .brand{gap:8px;font-size:16px}header .brand small{font-size:6px}.sky-image{object-position:65% center}.hero:after{background:linear-gradient(180deg,rgba(15,19,18,.68),rgba(15,19,18,.38) 60%,#141613 100%)}.sun-haze{width:55%;left:48%;top:39%}}
-.sun-haze{top:17%;opacity:.45}
-.sun-haze:before{content:'';position:absolute;left:50%;top:50%;width:12px;height:12px;border-radius:50%;background:#fff3d5;box-shadow:0 0 14px 5px #ffe3a9,0 0 40px 16px #ffbc6060;filter:blur(1px)}
-@media(max-width:600px){.sun-haze{top:35%}}
+@media(max-width:600px){.brand-mark{width:34px;height:34px}.brand-mark img{width:57px;height:57px;transform:translate(-11px,-10px)}header .brand{gap:8px;font-size:16px}header .brand small{font-size:6px}.sky-image{object-position:65% center}.hero:after{background:linear-gradient(180deg,rgba(15,19,18,.68),rgba(15,19,18,.38) 60%,#141613 100%)}}
+
+
+
 /* The photographic road and horizon remain fixed beneath the truck. */
 .hero-atmosphere{inset:0}
 .sky-image{object-fit:cover;object-position:center;filter:saturate(.65) brightness(.9)}
 .hero:after{background:linear-gradient(90deg,rgba(15,19,18,.87),rgba(15,19,18,.6) 35%,rgba(15,19,18,.04) 75%),linear-gradient(0deg,rgba(20,22,19,.65),transparent 28%)}
-.sun-haze{left:68%;top:11%;width:19%;opacity:.7;background:radial-gradient(ellipse,#ffdc9b60,rgba(249,172,78,.16) 30%,transparent 69%)}
-.sun-haze:before{width:38px;height:38px;transform:translate(-50%,-50%);background:radial-gradient(circle at 40% 35%,#fff9df,#ffdfa2 70%,#fdbd69);box-shadow:0 0 18px 7px #ffe3a980,0 0 70px 25px #ffbc6045;filter:blur(.7px)}
+
+
 .truck-rig{filter:none}
 .truck-rig:before{content:'';position:absolute;left:3%;right:7%;top:87%;height:12%;background:radial-gradient(ellipse,#000b,transparent 68%);filter:blur(7px);z-index:0}
 .wheel{overflow:visible;background:transparent}
 .wheel:after{content:'';position:absolute;left:9%;right:9%;bottom:-1%;height:7%;background:#0a0b09b0;border-radius:50%;filter:blur(3px);z-index:-1}
 .truck-scene .road{display:none}
-@media(max-width:600px){.sky-image{object-position:62% center}.sun-haze{width:40%;left:57%;top:38%}.sun-haze:before{width:26px;height:26px}.hero:after{background:linear-gradient(180deg,rgba(15,19,18,.7),rgba(15,19,18,.27) 58%,rgba(15,19,18,.35))}}
+@media(max-width:600px){.sky-image{object-position:62% center}.hero:after{background:linear-gradient(180deg,rgba(15,19,18,.7),rgba(15,19,18,.27) 58%,rgba(15,19,18,.35))}}
 
 /* Enhanced Services section and floating 24/7 call widget */
 #services .section-heading{align-items:end;margin-bottom:52px}
@@ -572,3 +572,54 @@ h2, .photo-section h2 { font-size: clamp(2rem, 3.7vw, 3.75rem); }
   .hero h1 { font-size: clamp(2.9rem, 11.5vw, 4.65rem); }
 }
 .faq-section[id] { scroll-margin-top: 4.75rem; }
+
+/* One light source for the sunset disc, its halo and the interactive hit area. */
+.desert-sun {
+  --disc: clamp(22px, 2.15vw, 39px);
+  --halo: clamp(145px, 17vw, 305px);
+  position: absolute; z-index: 1; left: 79%; top: 32%;
+  transform: translate(-50%, -50%);
+  width: max(48px, var(--disc)); height: max(48px, var(--disc));
+  padding: 0; border: 0; border-radius: 50%; background: transparent;
+  cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+}
+.desert-sun::before, .desert-sun::after {
+  content: ""; position: absolute; inset: 50% auto auto 50%;
+  translate: -50% -50%; border-radius: 50%; pointer-events: none;
+}
+.desert-sun::before {
+  width: var(--halo); height: var(--halo);
+  background: radial-gradient(circle, #ffebb8b0, #ffcf8780 16%, #ffbb7145 32%, #ffb96b16 52%, transparent 70%);
+  opacity: .83; scale: 1;
+}
+.desert-sun::after {
+  width: var(--disc); height: var(--disc);
+  background: radial-gradient(circle at 44% 42%, #fffbe3 15%, #ffe6b6 67%, #ffd699);
+  box-shadow: 0 0 8px 3px #ffe1a77d, 0 0 24px 8px #ffd08a59;
+}
+.desert-sun:focus-visible { outline: 2px solid #fff4d2; outline-offset: 5px; }
+.desert-sun[data-hovered]::before { scale: 1.32; opacity: 1; }
+.desert-sun[aria-pressed="true"]::before { scale: 1.65; opacity: 1; }
+.desert-sun[aria-pressed="true"]::after {
+  background: #fff9dc;
+  box-shadow: 0 0 12px 6px #ffe5accc, 0 0 35px 15px #ffbc7380;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .desert-sun::before { transition: scale .65s ease-out, opacity .45s; }
+  .desert-sun::after {
+    transition: box-shadow .5s;
+    animation: sun-radiance 7s ease-in-out infinite alternate paused;
+  }
+  .desert-in-view .desert-sun::after { animation-play-state: running; }
+  @keyframes sun-radiance { from { opacity: .84; } to { opacity: 1; } }
+}
+@media (max-width: 900px) {
+  .desert-sun { left: 82%; top: 35%; }
+}
+@media (max-width: 600px) {
+  .desert-sun { left: 83%; top: 49%; }
+}
+/* Let empty space beside the headline pass input through to the sky. */
+.hero-copy { pointer-events: none; }
+.hero-copy a { pointer-events: auto; }
+.hero-bottom { z-index: 3; }
