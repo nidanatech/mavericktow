@@ -2,6 +2,12 @@
 
 [Open the interactive site preview](https://raw.githack.com/nidanatech/mavericktow/client-review/index.html)
 
+## Interactive desert sunset
+
+[Open the homepage](https://raw.githack.com/nidanatech/mavericktow/client-review/index.html) and hover, click or tap the sun to brighten its glow.
+
+![Homepage with the sunset glow active](review/desktop.jpg)
+
 ## Residential, commercial and property partnerships
 
 | Page | Desktop | Mobile |
