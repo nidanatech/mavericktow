@@ -15,7 +15,7 @@ if (partnershipForm) {
       '\nPhone: ' + data.get('phone') +
       '\n\n' + data.get('message');
     window.location.href =
-      'mailto:admin@mavericktow.com?subject=' +
+      'mailto:maverick@maverickrecovery.com?subject=' +
       encodeURIComponent('Property partnership inquiry') +
       '&body=' +
       encodeURIComponent(body);
