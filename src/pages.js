@@ -96,7 +96,7 @@ if (areaForm && areaModal) {
       desc.textContent = 'That ZIP code is within our Metro Phoenix service area. Call dispatch with your cross-streets to arrange help and get an estimate.';
     } else {
       title.textContent = `Checking "${query}"? Call us directly.`;
-      desc.textContent = 'We serve the entire Phoenix metropolitan area. Call 602.829.0000 and dispatch will confirm availability for your exact spot.';
+      desc.textContent = 'We serve the entire Phoenix metropolitan area. Call 602-829-0000 and dispatch will confirm availability for your exact spot.';
     }
 
     if (!areaModal.open) areaModal.showModal();

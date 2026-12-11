@@ -179,3 +179,21 @@
 
 .service-lead .fleet-photo { margin: 0; }
 .fleet-photo figcaption { margin-top: .45rem; font-size: .8rem; color: var(--reading-text); }
+
+.pickup-notice {
+  display: grid;
+  gap: .4rem;
+  margin: .75rem 0 1.25rem;
+  padding: 1rem 1.2rem;
+  border-inline-start: 4px solid #bd1838;
+  background: #fff1e1;
+  color: #322825;
+}
+.pickup-notice strong { font: 700 clamp(1.05rem, 1.6vw, 1.25rem)/1.45 Manrope, Arial, sans-serif; }
+.pickup-notice a[href^="tel:"] {
+  display: inline-flex; align-items: center; width: fit-content; min-height: 44px;
+  padding: 0; border: 0; color: #881630; font-weight: 700;
+  text-decoration: underline; text-underline-offset: .2em;
+}
+.pickup-notice a:focus-visible { outline: 3px solid #881630; outline-offset: 2px; }
+#pickup-notice { scroll-margin-top: 6rem; }
