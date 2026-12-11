@@ -176,3 +176,6 @@
   .floating-call-text, .floating-call-pulse { display: none; }
   .floating-call-icon { background: transparent; }
 }
+
+.service-lead .fleet-photo { margin: 0; }
+.fleet-photo figcaption { margin-top: .45rem; font-size: .8rem; color: var(--reading-text); }
