@@ -29,6 +29,7 @@
   <link rel="stylesheet" href="/src/home.css">
   <link rel="stylesheet" href="/src/navigation.css">
   <link rel="stylesheet" href="/src/editorial.css">
+  <link rel="stylesheet" href="/src/property-pages.css">
 </head>
 <body class="inner-page reader-page">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -53,31 +54,30 @@
     </div>
   </header>
   <main id="main">
-    <section class="service-intro intro-truck">
-      <div class="wrap">
-        <a class="back-home" href="/">Home</a>
-        <h1>Residential Service</h1>
-        <p>A vehicle that won’t start in your driveway needs a different approach from one blocking a shared parking space. Choose the service that fits your situation.</p>
-        <a class="button" href="tel:+16028290000">Call about a vehicle</a>
+    <section class="property-lead home-pickup">
+      <img class="property-scene" src="/assets/services/residential-street.webp" fetchpriority="high" alt="">
+      <div class="wrap lead-inner">
+        <p class="lead-context">Residential service</p>
+        <h1>Towing from home.</h1>
+        <p class="lead-summary">Car stuck in the driveway or parked in a tight garage? Call with your address and we’ll talk through the pickup.</p>
+        <div class="lead-actions"><a class="button" href="tel:+16028290000"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h3l2 5-2.5 2a16 16 0 0 0 6.5 6.5l2-2.5 5 2v3c0 1.2-.8 2-2 2C10.3 21 3 13.7 3 5c0-1.2.8-2 2-2Z"/></svg>Call dispatch</a><a class="lead-link" href="#property-guide">Plan a pickup ↓</a></div>
       </div>
     </section>
-    <nav class="section-index" aria-label="On this page">
-      <div>
-        <a href="#residential">Services</a>
-        <a href="#property-guide">Plan a pickup</a>
-      </div>
-    </nav>
-    <section class="wrap section category" id="residential">
-      <h2 class="section-title">Help at your property</h2>
-      <div class="grid service-gallery">
-        <article class="card photo-card">
-          <img src="/assets/services/roadside-assistance.jpg" alt="" loading="lazy" width="640" height="420">
-          <div><h3>Towing From Home</h3><p>If a car will not start in your driveway, tell dispatch whether you hear the engine turn over, have a flat tire or see damage. Ask about a jump start or tire change. If the car needs a tow, have the destination address ready.</p><p>In a garage or apartment lot, describe the entrance, posted clearance and whether the wheels can roll or steer. Arrange a meeting point the driver can find.</p><a class="text-link" href="tel:+16028290000">Call dispatch</a></div>
-        </article>
-        <article class="card photo-card">
-          <img src="/assets/brand/metallic-card.jpg" alt="" loading="lazy" width="640" height="420">
-          <div><h3>Residential Parking</h3><p>If another vehicle is in your assigned space, start with your property manager. Give the stall number, building and any posted parking restrictions so the manager can review the situation.</p><p>If your own vehicle has been removed, call dispatch to confirm its location before traveling. Read the <a href="/faq.html#vehicle-release">vehicle pickup instructions</a> for ID, ownership documents and fees.</p><a class="text-link" href="/property-partners.html">View partnership options</a></div>
-        </article>
+    <section class="wrap property-options" id="residential">
+      <div class="options-heading"><h2>Help at your property</h2></div>
+      <div class="property-service-grid">
+          <article class="property-service">
+            <h3>Towing and roadside help</h3>
+            <p>If a car will not start in your driveway, tell dispatch whether you hear the engine turn over, have a flat tire or see damage. Ask about a jump start or tire change. If the car needs a tow, have the destination address ready.</p>
+            <p>In a garage or apartment lot, describe the entrance, posted clearance and whether the wheels can roll or steer. Arrange a meeting point the driver can find.</p>
+            <a class="property-link" href="tel:+16028290000">Call dispatch <span aria-hidden="true">→</span></a>
+          </article>
+          <article class="property-service">
+            <h3>Shared and reserved parking</h3>
+            <p>If another vehicle is in your assigned space, start with your property manager. Give the stall number, building and any posted parking restrictions so the manager can review the situation.</p>
+            <p>If your own vehicle has been removed, call dispatch to confirm its location before traveling. Read the <a href="/faq.html#vehicle-release">vehicle pickup instructions</a> for ID, ownership documents and fees.</p>
+            <a class="property-link" href="/property-partners.html">View partnership options <span aria-hidden="true">→</span></a>
+          </article>
       </div>
     </section>
     <section class="service-guide" id="property-guide">
