@@ -2,6 +2,16 @@
 
 [Open the interactive site preview](https://raw.githack.com/nidanatech/mavericktow/client-review/index.html)
 
+## Residential, commercial and property partnerships
+
+| Page | Desktop | Mobile |
+| --- | --- | --- |
+| [Residential service](https://raw.githack.com/nidanatech/mavericktow/client-review/residential-service.html) | [Desktop](review/residential-service-1536.jpg) | [Mobile](review/residential-service-375.jpg) |
+| [Commercial service](https://raw.githack.com/nidanatech/mavericktow/client-review/commercial-service.html) | [Desktop](review/commercial-service-1536.jpg) | [Mobile](review/commercial-service-375.jpg) |
+| [Property partnerships](https://raw.githack.com/nidanatech/mavericktow/client-review/property-partners.html) | [Desktop](review/property-partners-1536.jpg) | [Mobile](review/property-partners-375.jpg) |
+
+![Commercial towing and parking page](review/commercial-service-1536.jpg)
+
 ## Homepage services
 
 [Explore towing, roadside help, vehicle recovery and property impound](https://raw.githack.com/nidanatech/mavericktow/client-review/index.html#services)
