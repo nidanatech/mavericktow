@@ -1,7 +1,19 @@
 import { defineConfig } from 'vite';
+import { readFileSync } from 'node:fs';
 import { resolve } from 'path';
 
 export default defineConfig({
+  plugins: [{
+    name: 'shared-footer',
+    transformIndexHtml: {
+      order: 'pre',
+      handler(html) {
+        const footer = readFileSync(resolve(__dirname, 'src/footer.html'), 'utf8');
+        const content = html.includes('id="area"') ? footer.replace(' id="area"', '') : footer;
+        return html.replace('<!-- site-footer -->', content);
+      }
+    }
+  }],
   build: {
     rollupOptions: {
       input: {

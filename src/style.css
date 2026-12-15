@@ -430,21 +430,6 @@ dialog.area-modal::backdrop{background:rgba(10,12,10,.76);backdrop-filter:blur(6
 .az-tip-sand:before{background-image:url('/assets/sky/arizona-road.png');background-position:25% 75%}
 .az-tip-ditch:before{background-image:url('/assets/brand/metallic-card.jpg');background-position:42% 38%}
 
-/* Periodic buzz animation for "MAVERICK" in the .last-call banner */
-.last-call h2 .maverick-buzz{display:inline-block;color:inherit;transform-origin:center;animation:maverick-buzz 4s ease-in-out infinite}
-@keyframes maverick-buzz{
-  0%,82%,100%{transform:translate(0,0) rotate(0deg);text-shadow:none}
-  84%{transform:translate(-2px,1px) rotate(-.6deg);text-shadow:0 0 18px rgba(255,255,255,.35)}
-  86%{transform:translate(2px,-1px) rotate(.6deg)}
-  88%{transform:translate(-2px,-1px) rotate(-.5deg)}
-  90%{transform:translate(2px,1px) rotate(.5deg);text-shadow:0 0 14px rgba(255,255,255,.28)}
-  92%{transform:translate(-1px,0) rotate(-.3deg)}
-  94%{transform:translate(1px,0) rotate(.2deg)}
-}
-@media(prefers-reduced-motion:reduce){
-  .last-call h2 .maverick-buzz{animation:none!important}
-}
-
 /* Header "Our services" dropdown submenu */
 header{position:relative;z-index:40}
 .nav-dropdown{position:relative;display:inline-flex;align-items:center}
@@ -558,7 +543,7 @@ header{padding:16px 5%}
 .hero h1 { font-size: clamp(3.25rem, 6.9vw, 7rem); }
 .page-hero h1 { font-size: clamp(2.5rem, 5.5vw, 5.4rem); }
 h2, .photo-section h2 { font-size: clamp(2rem, 3.7vw, 3.75rem); }
-.last-call h2 { font-size: clamp(2.4rem, 5.2vw, 5rem); }
+.last-call h2 { font-size: clamp(2.4rem, 5.2vw, 5rem); word-spacing: .1em; letter-spacing: -.04em; }
 .services article h3, .detail-card h3, .thing-item h3, .az-tip h4, .region-card h3,
 .hover-row h3, .checklist-panel h3, .area-modal-card h3, .partners-form h3, .area-result strong {
   font-weight: 670;
@@ -567,7 +552,6 @@ h2, .photo-section h2 { font-size: clamp(2rem, 3.7vw, 3.75rem); }
   letter-spacing: -.032em;
 }
 .other-services a { font-weight: 640; font-size: 1.13rem; }
-.last-call h2 .maverick-buzz { animation: none; }
 @media (max-width: 42rem) {
   .hero h1 { font-size: clamp(2.9rem, 11.5vw, 4.65rem); }
 }
@@ -640,3 +624,57 @@ h2, .photo-section h2 { font-size: clamp(2rem, 3.7vw, 3.75rem); }
 
 /* Center-frame the new metallic MR wall image inside .photo-section */
 .photo-section>img{top:0;height:100%;object-position:center center}
+
+.roadside-film { position: relative; background: #191b1c; overflow: hidden; }
+.roadside-film video { display: block; width: 100%; height: 100%; object-fit: cover; }
+.service-film .roadside-film { aspect-ratio: 8/5; border-radius: .65rem; }
+.film-toggle {
+  position: absolute; right: .75rem; bottom: .75rem; z-index: 1; width: 44px; height: 44px;
+  background: #101214bb; color: white; border: 1px solid #ffffff70; border-radius: 50%; cursor: pointer;
+}
+.film-toggle::after {
+  content: ""; display: block; width: 0; height: 0; margin: 0 auto;
+  border: 7px solid transparent; border-left: 11px solid currentColor;
+  transform: translateX(5px);
+}
+.film-toggle.playing::after { width: 11px; height: 14px; border: 0; border-inline: 4px solid; transform: none; }
+.film-toggle:hover { background: #101214; }
+.last-call.dispatch-feature {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding: 0;
+  color: #fff;
+  background: linear-gradient(105deg, #ac112d, #d21b32 52%);
+}
+.dispatch-copy {
+  align-self: center;
+  padding: clamp(2.75rem, 6vw, 5.6rem) 1.5rem clamp(2.75rem, 6vw, 5.6rem) max(5vw, calc(100% - 36rem));
+}
+.dispatch-copy p { margin: 0; font-weight: 700; text-transform: uppercase; }
+.dispatch-copy h2 { font-size: clamp(2.1rem, 4.5vw, 4.15rem); margin: .95rem 0 1.3rem; }
+.dispatch-copy a { display: inline-flex; align-items: center; min-height: 44px; font-size: clamp(1.3rem, 2vw, 1.65rem); font-weight: 600; }
+.dispatch-copy a:hover { text-decoration: underline; text-underline-offset: .3em; }
+.dispatch-feature video { position: absolute; inset: 0; object-position: 50% 35%; }
+.dispatch-feature .roadside-film::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(90deg, #d21b32, #ba122f35 18%, transparent 43%);
+}
+.dispatch-feature .film-toggle { left: 1rem; right: auto; }
+@media (max-width: 45rem) {
+  .last-call.dispatch-feature { grid-template-columns: 1fr; }
+  .dispatch-copy { padding: 2.25rem 5% 1.2rem; }
+  .dispatch-copy h2 { font-size: clamp(1.95rem, 9vw, 3.25rem); margin-bottom: .6rem; }
+  .dispatch-feature .roadside-film { aspect-ratio: 1.85; }
+  .last-call.dispatch-feature { background: #bc1630; }
+  .dispatch-feature .roadside-film::after { background: linear-gradient(#bc1630, transparent 24%); }
+}
+.last-call a[href^="tel:"]::after {
+  content: "";
+  display: inline-block;
+  width: .64em;
+  height: .64em;
+  margin-left: .48em;
+  background: linear-gradient(-45deg, transparent 44%, currentColor 45% 55%, transparent 56%);
+  border-top: .085em solid;
+  border-right: .085em solid;
+}

@@ -32,3 +32,63 @@ if (document.body.id === 'home') {
   followPreviousSection();
   window.addEventListener('hashchange', followPreviousSection);
 }
+
+const signature = document.querySelector('.partner-signature');
+if (signature) {
+  signature.addEventListener('pointermove', event => {
+    if (event.pointerType !== 'mouse') return;
+    const bounds = signature.getBoundingClientRect();
+    const x = (event.clientX - bounds.left) / bounds.width;
+    const y = (event.clientY - bounds.top) / bounds.height;
+    signature.style.setProperty('--shine-x', x * 100 + '%');
+    signature.style.setProperty('--shine-y', y * 100 + '%');
+    signature.style.setProperty('--tilt-x', (0.5 - y) * 6 + 'deg');
+    signature.style.setProperty('--tilt-y', (x - 0.5) * 8 + 'deg');
+  });
+  signature.addEventListener('pointerleave', () => {
+    signature.style.removeProperty('--tilt-x');
+    signature.style.removeProperty('--tilt-y');
+  });
+}
+
+function setupFilm(container) {
+  const video = container.querySelector('video');
+  const button = container.querySelector('button');
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let inView = false;
+  let wantsPlayback = !reducedMotion.matches;
+
+  function updateControl() {
+    button.classList.toggle('playing', !video.paused);
+    button.setAttribute('aria-label', video.paused ? 'Play animation' : 'Pause animation');
+  }
+
+  function syncPlayback() {
+    if (!inView || document.hidden || !wantsPlayback) {
+      video.pause();
+      return;
+    }
+    // Browsers in low-power mode may require a tap before playing muted media.
+    video.play().catch(updateControl);
+  }
+
+  video.addEventListener('playing', updateControl);
+  video.addEventListener('pause', updateControl);
+  video.addEventListener('error', () => { button.hidden = true; });
+  button.hidden = false;
+  button.addEventListener('click', () => {
+    wantsPlayback = video.paused;
+    syncPlayback();
+  });
+  reducedMotion.addEventListener('change', () => {
+    wantsPlayback = !reducedMotion.matches;
+    syncPlayback();
+  });
+  document.addEventListener('visibilitychange', syncPlayback);
+  new IntersectionObserver(([entry]) => {
+    inView = entry.isIntersecting;
+    syncPlayback();
+  }).observe(container);
+}
+
+document.querySelectorAll('.roadside-film').forEach(setupFilm);

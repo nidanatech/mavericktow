@@ -60,9 +60,34 @@
   background-size: cover; background-position: center;
 }
 .partner-intro-grid { display: grid; grid-template-columns: 1.1fr 1fr; align-items: center; gap: clamp(2.25rem, 7vw, 7rem); }
-.partner-offer h1 { text-wrap: balance; }
+.inner-page .partner-offer h1 { font-size: clamp(2.35rem, 4vw, 3.55rem); text-wrap: balance; }
 .partner-offer .lead-summary { color: #e1e6e4; }
-.partner-signature { display: block; width: clamp(9rem, 12vw, 13rem); height: auto; margin-top: 1.55rem; border-radius: .2rem; box-shadow: 0 .5rem 1.2rem #060a0c55; }
+.partner-signature {
+  position: relative;
+  width: min(100%, 31rem);
+  margin-top: 1.5rem;
+  overflow: hidden;
+  border-radius: .5rem;
+  box-shadow: 0 1.2rem 2.6rem #0507086b, 0 0 0 1px #ffffff1f;
+}
+.partner-signature img { display: block; width: 100%; height: auto; }
+@media (prefers-reduced-motion: no-preference) and (hover: hover) {
+  .partner-signature {
+    transform: perspective(900px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+    transition: transform .3s ease-out;
+  }
+  .partner-signature::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(ellipse at var(--shine-x) var(--shine-y), #fff8da40, transparent 55%);
+    mix-blend-mode: screen;
+    opacity: 0;
+    transition: opacity .3s;
+  }
+  .partner-signature:hover::after { opacity: 1; }
+}
 .partner-lead .inquiry { width: 100%; color: var(--ink); color-scheme: light; margin: 0; }
 .inner-page .partner-lead .inquiry h2 { margin: 0; font-size: clamp(1.4rem, 2vw, 1.85rem); letter-spacing: -.035em; color: var(--ink); }
 .partner-lead .inquiry label { font-size: .92rem; margin-top: .8rem; }
@@ -82,7 +107,6 @@
   .home-pickup .property-scene { object-position: 72% 50%; }
   .home-pickup::after { background: linear-gradient(0deg,#101712ef 2%,#142017aa 57%,#14201716 92%); }
   .home-pickup .lead-inner { padding-block: 6.5rem 2rem; }
-  .partner-signature { display: none; }
   .property-service-grid { gap: 1.3rem; }
   .property-service-grid, .benefits-list { margin-top: 1rem; }
   .partner-offer .lead-summary { margin-bottom: .6rem; }

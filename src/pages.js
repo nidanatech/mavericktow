@@ -4,6 +4,15 @@ import './scroll-motion.js';
 const yearEl = document.querySelector('#year');
 if (yearEl) yearEl.textContent = new Date().getFullYear();
 
+// The sticky header keeps dispatch accessible while the footer links are visible.
+const floatingCall = document.querySelector('.floating-call, .mobile-call');
+const footer = document.querySelector('.site-footer');
+if (footer && floatingCall) {
+  new IntersectionObserver(([entry]) => {
+    floatingCall.toggleAttribute('hidden', entry.isIntersecting);
+  }).observe(footer);
+}
+
 const partnershipForm = document.querySelector('#partnership');
 if (partnershipForm) {
   partnershipForm.addEventListener('submit', event => {

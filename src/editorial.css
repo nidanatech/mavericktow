@@ -28,7 +28,6 @@
   color: var(--ink);
 }
 .service-lead > p { margin: 1rem 0 1.45rem; max-width: 35ch; color: var(--reading-text); line-height: 1.65; }
-.service-lead img { display: block; width: 100%; height: auto; aspect-ratio: 4/3; object-fit: cover; object-position: 47% 55%; border-radius: .65rem; }
 .service-options { border-top: 2px solid var(--ink); }
 .service-option {
   display: grid;
@@ -156,7 +155,6 @@
 @media (max-width: 48rem) {
   .service-spread { grid-template-columns: 1fr; gap: 1.65rem; }
   .service-lead { position: static; }
-  .service-lead img { aspect-ratio: 1.95; max-height: 15rem; object-position: center 53%; }
   .service-lead h2 br { display: none; }
   .service-page .hover-row { grid-template-columns: 1fr; }
 }
@@ -177,8 +175,8 @@
   .floating-call-icon { background: transparent; }
 }
 
-.service-lead .fleet-photo { margin: 0; }
-.fleet-photo figcaption { margin-top: .45rem; font-size: .8rem; color: var(--reading-text); }
+.service-lead .service-film { margin: 0; }
+.service-film figcaption { margin-top: .45rem; font-size: .8rem; color: var(--reading-text); }
 
 .pickup-notice {
   display: grid;
