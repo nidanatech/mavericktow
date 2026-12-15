@@ -101,8 +101,6 @@ textarea { resize: vertical; }
 .faq summary { cursor: pointer; font-weight: 700; padding-block: .4rem; }
 .faq details p, .faq ul { color: var(--muted); max-width: 68ch; }
 footer { background: #080808; border-top: 3px solid var(--button); }
-.footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1.5rem; padding-block: 2.5rem; }
-.footer-inner > small { width: 100%; color: var(--muted); }
 address { font-style: normal; }
 .mobile-call { display: none; }
 
@@ -117,7 +115,6 @@ address { font-style: normal; }
   .hero::after { background: linear-gradient(90deg, #0c0c0ce8, #0c0c0c40), linear-gradient(0deg, #101010, transparent 40%); }
   .feature, .grid { grid-template-columns: 1fr; }
   .form-grid { gap: 0; }
-  .footer-inner { flex-direction: column; align-items: flex-start; }
   body { padding-bottom: calc(4.5rem + env(safe-area-inset-bottom)); }
   .mobile-call {
     display: grid;
@@ -134,7 +131,6 @@ address { font-style: normal; }
     box-shadow: 0 2px 14px #000a;
     font-size: 1.4rem;
   }
-  .footer-inner { padding-right: 3.25rem; }
   input, textarea, .inquiry .button, .faq summary { scroll-margin-bottom: 5rem; }
 }
 
