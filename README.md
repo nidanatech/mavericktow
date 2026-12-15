@@ -2,6 +2,14 @@
 
 [Open the interactive site preview](https://raw.githack.com/nidanatech/mavericktow/client-review/index.html)
 
+## Roadside assistance and service videos
+
+[View the towing sequence](https://raw.githack.com/nidanatech/mavericktow/client-review/index.html#services) · [See the tire change and footer](https://raw.githack.com/nidanatech/mavericktow/client-review/index.html#call-maverick)
+
+![Call Maverick and footer](review/call-desktop.jpg)
+
+[Mobile footer](review/call-mobile.jpg)
+
 ## Interactive desert sunset
 
 [Open the homepage](https://raw.githack.com/nidanatech/mavericktow/client-review/index.html) and hover, click or tap the sun to brighten its glow.

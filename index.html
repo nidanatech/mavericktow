@@ -26,11 +26,11 @@
   <meta name="twitter:title" content="Maverick Recovery &amp; Towing | 24/7 Metro Phoenix Towing">
   <meta name="twitter:description" content="24/7 emergency towing, roadside assistance, vehicle recovery, and private property towing across Metro Phoenix. Call 602-829-0000.">
   <meta name="twitter:image" content="https://mavericktow.com/assets/brand/metallic-card.jpg">
-  <script type="module" crossorigin src="./assets/pages-CFdO4qMz.js"></script>
-  <script type="module" crossorigin src="./assets/main-FgpmWQDo.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/pages-CLm426ep.css">
-  <link rel="stylesheet" crossorigin href="./assets/style-Bkrg0w7k.css">
-  <link rel="stylesheet" crossorigin href="./assets/editorial-2JbRfF8C.css">
+  <script type="module" crossorigin src="./assets/pages-D30SmOLe.js"></script>
+  <script type="module" crossorigin src="./assets/main-DeFC2VR6.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/pages-DxXQkoJw.css">
+  <link rel="stylesheet" crossorigin href="./assets/style-IAivptls.css">
+  <link rel="stylesheet" crossorigin href="./assets/editorial-DqmmG6HA.css">
 </head>
 <body id="home">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -80,8 +80,12 @@
         <div class="service-lead">
           <h2 id="service-heading">Towing &amp; <br>roadside services</h2>
           <p>Rely on Maverick for a breakdown on the road or a parking issue on your property.</p>
-          <figure class="fleet-photo">
-            <img src="./assets/services/roadside-assistance.jpg" width="640" height="480" alt="Maverick’s white recovery truck parked on a gravel lot in Arizona" loading="lazy">
+          <figure class="service-film">
+            <div class="roadside-film">
+              <video src="./assets/films/tow.mp4" poster="./assets/films/tow.jpg" width="768" height="480"
+                muted loop playsinline preload="none" aria-label="A tow truck arrives and a technician prepares a wheel strap."></video>
+              <button type="button" class="film-toggle" aria-label="Play animation" hidden></button>
+            </div>
             <figcaption>© Maverick Recovery &amp; Towing</figcaption>
           </figure>
         </div>
@@ -232,7 +236,7 @@
             placeholder="Lot size, patrol needs, or signage questions..." required></textarea></label>
         <button class="button" type="submit">Prepare inquiry email <span>↗</span></button>
         <p class="form-note">Opens your email app addressed to <a
-            href="mailto:admin@mavericktow.com">admin@mavericktow.com</a>.</p>
+            href="mailto:maverick@maverickrecovery.com">maverick@maverickrecovery.com</a>.</p>
         <p id="form-status" role="status"></p>
       </form>
     </section>
@@ -277,35 +281,61 @@
       </details>
       <details>
         <summary>Can you help manage parking on my property?</summary>
-        <p>Yes. Contact admin@mavericktow.com to discuss private property towing, patrols and a parking enforcement
+        <p>Yes. Contact maverick@maverickrecovery.com to discuss private property towing, patrols and a parking enforcement
           partnership.</p>
       </details>
     </section>
-    <section class="last-call">
-      <p>WHEN YOU NEED A HAND.</p>
-      <h2>CALL <span class="maverick-buzz">MAVERIK</span>.</h2><a href="tel:+16028290000">602-829-0000 ↗</a>
+    <section class="last-call dispatch-feature" id="call-maverick">
+      <div class="dispatch-copy">
+        <p>When you need a hand</p>
+        <h2>CALL MAVERICK.</h2>
+        <a href="tel:+16028290000">602-829-0000</a>
+      </div>
+      <div class="roadside-film">
+        <video src="./assets/films/tire.mp4" poster="./assets/films/tire.jpg" width="768" height="480"
+          muted loop playsinline preload="none" aria-label="A roadside technician changes a tire in the Arizona desert."></video>
+        <button type="button" class="film-toggle" aria-label="Play animation" hidden></button>
+      </div>
     </section>
   </main>
-  <footer><a class="brand" href="#">MAVERICK<small>RECOVERY & TOWING</small></a>
-    <p>Serving the entire Phoenix metropolitan area</p><a
-      href="mailto:admin@mavericktow.com">admin@mavericktow.com</a><span>© <span id="year"></span> Maverick Recovery &
-      Towing</span>
-  <details class="page-directory">
-      <summary>Explore all pages</summary>
-      <ul>
-        <li><a href="./index.html">Home</a></li>
-        <li><a href="./private-service.html">Private Service</a></li>
-        <li><a href="./residential-service.html">Residential Service</a></li>
-        <li><a href="./commercial-service.html">Commercial Service</a></li>
-        <li><a href="./property-partners.html">Partnership</a></li>
-        <li><a href="./faq.html">FAQ</a></li>
-        <li><a href="./emergency-towing.html">Emergency towing</a></li>
-        <li><a href="./roadside-assistance.html">Roadside assistance</a></li>
-        <li><a href="./vehicle-recovery.html">Vehicle recovery</a></li>
-        <li><a href="./service-areas.html">Service areas</a></li>
-      </ul>
-    </details>
-  </footer>
+  <footer class="site-footer">
+  <div class="footer-columns">
+    <div class="footer-identity">
+      <a class="footer-logo" href="./index.html">
+        <img src="./assets/brand/maverick-mark.jpg" width="60" height="60" alt="">
+        <span>Maverick<small>Recovery &amp; Towing</small></span>
+      </a>
+      <p>24/7 dispatch throughout the Phoenix metropolitan area.</p>
+    </div>
+    <nav aria-label="Services">
+      <h2>Services</h2>
+      <a href="./emergency-towing.html">Emergency towing</a>
+      <a href="./roadside-assistance.html">Roadside assistance</a>
+      <a href="./vehicle-recovery.html">Vehicle recovery</a>
+      <a href="./property-partners.html">Parking enforcement</a>
+      <a href="./service-areas.html">Service areas</a>
+    </nav>
+    <nav aria-label="Quick links">
+      <h2>Quick links</h2>
+      <a href="./index.html">Home</a>
+      <a href="./private-service.html">Private service</a>
+      <a href="./residential-service.html">Residential service</a>
+      <a href="./commercial-service.html">Commercial service</a>
+      <a href="./property-partners.html#partnership">Partner inquiry</a>
+      <a href="./faq.html">FAQ</a>
+    </nav>
+    <div class="footer-contact">
+      <h2>Contact</h2>
+      <a href="tel:+16028290000">602-829-0000</a>
+      <a href="mailto:maverick@maverickrecovery.com">maverick@maverickrecovery.com</a>
+      <address>8829 N 143rd Ave<br>Waddell, AZ 85355</address>
+      <a href="./faq.html#vehicle-release">Vehicle pickup instructions</a>
+      <a href="https://www.google.com/maps/search/?api=1&amp;query=8829+N+143rd+Ave+Waddell+AZ+85355">Get directions</a>
+    </div>
+  </div>
+  <div class="footer-credit">© <span id="year"></span> Maverick Recovery &amp; Towing</div>
+</footer>
+
   <a class="floating-call" href="tel:+16028290000" aria-label="Call 24/7 dispatch at 602-829-0000">
     <span class="floating-call-pulse" aria-hidden="true"></span>
     <span class="floating-call-icon" aria-hidden="true">
